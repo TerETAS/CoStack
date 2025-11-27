@@ -5,6 +5,7 @@
 //
 
 #include "costack.h"
+#include "cst_event.h"
 
 int cst_event_init(cst_event_t *event, int (*event_hook)(void *, cst_hook_event))
 {
@@ -19,7 +20,7 @@ int cst_event_init(cst_event_t *event, int (*event_hook)(void *, cst_hook_event)
 }
 int cst_event_acquired(costack_t *cur_task, cst_event_t *event)
 {
-    if (NULL == cur_task || NULL = event)
+    if (NULL == cur_task || NULL == event)
     {
         return -1;
     }
@@ -47,7 +48,7 @@ int cst_event_acquired(costack_t *cur_task, cst_event_t *event)
 int cst_event_release(costack_t *task, cst_event_t *event)
 {
 
-    if (NULL == cur_task || NULL = event)
+    if (NULL == task || NULL == event)
     {
         return -1;
     }
@@ -74,7 +75,7 @@ void *cst_event_get_hook_par(cst_event_t *event)
 {
     if (NULL == event)
     {
-        return -1;
+        return 0;
     }
 
     return event->hook_par;

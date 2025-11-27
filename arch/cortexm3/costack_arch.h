@@ -21,8 +21,8 @@ void cst_coroutine_trampoline_wrapper(void);
 static void* cst_init_stack_fill(void* sp_top){
     void* cur_sp = sp_top;
 
-    cur_sp-=9;
-    ((uint32_t*)cur_sp)[9]=cst_coroutine_trampoline_wrapper;
+    cur_sp=(uint32_t *)cur_sp-10;
+    ((uint32_t*)cur_sp)[9]=(uint32_t)cst_coroutine_trampoline_wrapper;
    
     return cur_sp;
 }
