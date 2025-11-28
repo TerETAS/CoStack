@@ -4,10 +4,9 @@
 // Released under an MIT license. See LICENSE file.
 //
 
-#include "costack.h"
 #include "cst_event.h"
 
-int cst_event_init(cst_event_t *event, int (*event_hook)(void *, cst_hook_event))
+int cst_event_init(costack_core_t* core ,cst_event_t *event, int (*event_hook)(void *, cst_hook_event))
 {
 
     if (NULL == event)
@@ -16,15 +15,16 @@ int cst_event_init(cst_event_t *event, int (*event_hook)(void *, cst_hook_event)
     }
     event->event = 0;
     event->event_hook = event_hook;
+		event->core = core;
     return 0;
 }
-int cst_event_acquired(costack_t *cur_task, cst_event_t *event)
+int cst_event_wait(cst_event_t *event)
 {
-    if (NULL == cur_task || NULL == event)
+		costack_t * cur_task = event->core->cur_task_tcb;
+    if (NULL ==cur_task ||NULL == event)
     {
         return -1;
     }
-
     while (1)
     {
         if (event->event == 1)
@@ -41,14 +41,14 @@ int cst_event_acquired(costack_t *cur_task, cst_event_t *event)
                 event->event_hook(event->hook_par, CST_EVENT_WAIT);
             }
 
-            cst_yield(cur_task);
+            cst_yield(event->core);
         }
     }
 }
-int cst_event_release(costack_t *task, cst_event_t *event)
+int cst_event_set( cst_event_t *event)
 {
 
-    if (NULL == task || NULL == event)
+    if ( NULL == event)
     {
         return -1;
     }

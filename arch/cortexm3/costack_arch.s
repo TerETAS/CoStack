@@ -13,7 +13,7 @@
 	export cst_coroutine_trampoline_wrapper	
 		
 
-COSTACK_PAR_OFS      EQU      20   ;costack_t.par offset
+
 cst_context_switch_to PROC      
     push    {r3-r11,lr}         ;save context
     str     sp,[r0]             ;save sp
@@ -26,8 +26,7 @@ cst_context_switch_to PROC
 
 
 cst_coroutine_trampoline_wrapper PROC
-    ldr  r1,=cst_coroutine_trampoline
-	bx   r1    						;keep r0 and go to cst_coroutine_trampoline
+	b    cst_coroutine_trampoline    ;keep r0 and go to cst_coroutine_trampoline
     b    .                           ;unreachable
 
     ENDP

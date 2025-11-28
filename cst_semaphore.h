@@ -7,20 +7,19 @@
 #ifndef __cst_SEMAPHORE_H__
 #define __cst_SEMAPHORE_H__
 
-#include "costack.h"
-#include "cst_event.h"
+#include "costack_core.h"
 typedef struct cst_sem_t
 {
 
     uint32_t sem;
     int (*event_hook)(void *, cst_hook_event);
     void *hook_par;
-
+		costack_core_t* core ;
 } cst_sem_t;
 
-int cst_sem_init(cst_sem_t *sem, int (*event_hook)(void *, cst_hook_event));
-int cst_sem_acquired(costack_t *task, cst_sem_t *sem);
-int cst_sem_release(costack_t *task, cst_sem_t *sem);
+int cst_sem_init(costack_core_t* core ,cst_sem_t *sem, int (*event_hook)(void *, cst_hook_event));
+int cst_sem_acquire(cst_sem_t *sem);
+int cst_sem_release(cst_sem_t *sem);
 int cst_sem_set_hook_par(cst_sem_t *sem, void *par);
 void *cst_sem_get_hook_par(cst_sem_t *sem);
 

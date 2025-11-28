@@ -4,10 +4,9 @@
 // Released under an MIT license. See LICENSE file.
 //
 
-#include "costack.h"
 #include "cst_semaphore.h"
 
-int cst_sem_init(cst_sem_t *sem, int (*event_hook)(void *, cst_hook_event))
+int cst_sem_init(costack_core_t* core ,cst_sem_t *sem, int (*event_hook)(void *, cst_hook_event))
 {
 
     if (NULL == sem)
@@ -17,12 +16,14 @@ int cst_sem_init(cst_sem_t *sem, int (*event_hook)(void *, cst_hook_event))
 
     sem->sem = 0;
     sem->event_hook = event_hook;
-
+		sem->core = core;
     return 0;
 }
 
-int cst_sem_acquired(costack_t *cur_task, cst_sem_t *sem)
+int cst_sem_acquire( cst_sem_t *sem)
 {
+		costack_t * cur_task = sem->core->cur_task_tcb;
+	
     if (NULL == cur_task || NULL == sem)
     {
         return -1;
@@ -46,14 +47,14 @@ int cst_sem_acquired(costack_t *cur_task, cst_sem_t *sem)
                 sem->event_hook(sem->hook_par, CST_EVENT_WAIT);
             }
 
-            cst_yield(cur_task);
+            cst_yield(sem->core);
         }
     }
 }
 
-int cst_sem_release(costack_t *cur_task, cst_sem_t *sem)
+int cst_sem_release( cst_sem_t *sem)
 {
-    if (NULL == cur_task || NULL == sem)
+    if (NULL == sem)
     {
         return -1;
     }

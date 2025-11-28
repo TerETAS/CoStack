@@ -4,7 +4,10 @@
         "cst_event.h": "c",
         "cst_semaphore.h": "c",
         "cst_event_group.h": "c",
-        "costack.h": "c"
+        "costack.h": "c",
+        "costack_core.h": "c",
+        "costack_arch_wrapper.h": "c",
+        "costack_arch.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

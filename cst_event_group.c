@@ -6,7 +6,7 @@
 
 #include "cst_event_group.h"
 
-int cst_event_group_init(cst_event_group_t *event, int (*event_hook)(void *, cst_hook_event), uint32_t config)
+int cst_event_group_init(costack_core_t* core ,cst_event_group_t *event, int (*event_hook)(void *, cst_hook_event), uint32_t config)
 {
 
     if (event == NULL)
@@ -17,16 +17,17 @@ int cst_event_group_init(cst_event_group_t *event, int (*event_hook)(void *, cst
     event->event_group = 0;
     event->event_hook = event_hook;
     event->config = config;
+		event->core = core;
     return 0;
 }
-int cst_event_group_acquired(costack_t *cur_task, cst_event_group_t *event, uint32_t flag_select)
+int cst_event_group_wait(cst_event_group_t *event, uint32_t flag_select)
 {
-
+		costack_t * cur_task = event->core->cur_task_tcb;
     if (cur_task == NULL || event == NULL)
     {
         return -1;
     }
-
+		
     while (1)
     {
         uint32_t flag = event->event_group & flag_select;
@@ -48,13 +49,13 @@ int cst_event_group_acquired(costack_t *cur_task, cst_event_group_t *event, uint
                 event->event_hook(event->hook_par, CST_EVENT_WAIT);
             }
 
-            cst_yield(cur_task);
+            cst_yield(event->core);
         }
     }
 }
-int cst_event_group_release(costack_t *cur_task, cst_event_group_t *event, uint32_t flag_select)
+int cst_event_group_set(cst_event_group_t *event, uint32_t flag_select)
 {
-    if (cur_task == NULL || event == NULL)
+    if ( event == NULL)
     {
         return -1;
     }
