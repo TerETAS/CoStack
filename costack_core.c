@@ -8,7 +8,7 @@
 #include "./arch/costack_arch_wrapper.h"
 
 
-#if CST_USE_GLOBAL_INSTANCE == 0
+#if defined(CST_USE_GLOBAL_INSTANCE )
 
 costack_core_t costack_core_instance = {.cur_task_tcb = &(costack_core_instance.main_task), .main_task.caller = 0};
 
@@ -27,7 +27,7 @@ uint32_t cst_core_init(costack_core_t *core)
     return 0;
 }
 
-uint32_t cst_task_init(costack_core_t *core, costack_t *task, uint32_t (*fun)(costack_t *, void *), void *stack_base, uint32_t stack_size, void *par)
+uint32_t cst_task_init(costack_core_t *core, costack_t *task, uint32_t (*fun)(costack_t *,  uint32_t), void *stack_base, uint32_t stack_size, void *par)
 {
 
     if (0 == core || 0 == task || 0 == stack_base || 0 == stack_size)

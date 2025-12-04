@@ -8,19 +8,15 @@
 
 // configure
 
-#ifndef CST_USE_GLOBAL_INSTANCE
-#define CST_USE_GLOBAL_INSTANCE 1
-#endif
-
 // header
 #include "./costack_core.h"
 #include "cst_event_group.h"
 #include "cst_event.h"
 #include "cst_semaphore.h"
 
-#if CST_USE_GLOBAL_INSTANCE != 0
+#if defined(CST_USE_GLOBAL_INSTANCE )
 
-#define cst_task_init(task, fun, stack_base, stack_size, par)          cst_task_init(&costack_core_instance, task, fun, stack_base, stack_size, par)
+#define cst_task_init(task, fun, stack_base, stack_size, par)           cst_task_init(&costack_core_instance, task, fun, stack_base, stack_size, par)
 #define cst_yield()                                                     cst_yield(&costack_core_instance)
 #define cst_yield_rt(rt)                                                cst_yield_rt(&costack_core_instance, rt)
 #define cst_event_group_init(event_group, event_hook, config)           cst_event_group_init(&costack_core_instance, event_group, event_hook, config)

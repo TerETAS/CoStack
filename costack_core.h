@@ -44,14 +44,14 @@ typedef enum cst_hook_event
     CST_EVENT_AWAKE
 } cst_hook_event;
 
-#if CST_USE_GLOBAL_INSTANCE != 0
+#if defined(CST_USE_GLOBAL_INSTANCE)
 
 extern costack_core_t costack_core_instance;
 
 #endif
 
 uint32_t cst_core_init(costack_core_t *core);
-uint32_t cst_task_init(costack_core_t *core, costack_t *task, uint32_t (*fun)(costack_t *, void *), void *stack_base, uint32_t stack_size, void *par);
+uint32_t cst_task_init(costack_core_t *core, costack_t *task, uint32_t (*fun)(costack_t *,  uint32_t), void *stack_base, uint32_t stack_size, void *par);
 uint32_t cst_yield(costack_core_t *core);
 uint32_t cst_yield_rt(costack_core_t *core, uint32_t rt);
 uint32_t cst_task_call(costack_t *task, uint32_t pass_rt);
